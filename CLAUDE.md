@@ -23,7 +23,7 @@
 - Hooks
 - Memory
 - Git/GitHub 项目维护
-- STM32 + FreeRTOS 项目结构
+- STM32 + FreeRTOS 项目的结构
 
 ## 重要规则
 
