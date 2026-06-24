@@ -1,0 +1,77 @@
+# ============================================================
+# .gitignore for STM32 + Keil MDK5 project
+# STM32/Keil 项目的 Git 忽略规则
+# ------------------------------------------------------------
+# 规则说明：写在这里的文件/文件夹，Git 不会追踪它们的改动。
+# 这样可以避免把编译产物、个人配置、临时文件塞进仓库。
+# ============================================================
+
+
+# ===== 1. Keil MDK 编译输出文件夹 =====
+# Keil 编译时生成的中间文件都放在这些文件夹里
+OBJ/
+Listings/
+DebugConfig/
+RTE/_*/
+
+
+# ===== 2. Keil 编译中间文件（按扩展名） =====
+# 这些是编译过程产生的中间产物，源码在就能重新生成
+*.o       # Object file / 目标文件
+*.d       # Dependency file / 依赖文件
+*.crf     # Cross-reference file / 交叉引用
+*.iex     # IAR/Keil 临时
+*.map     # Memory map / 内存映射
+*.lst     # Listing / 列表文件
+*.htm     # Build report / 构建报告
+*.dep     # Dependency / 依赖
+*.axf     # ARM executable / ARM 可执行文件
+*.lnp     # Linker preload
+*.sct     # Scatter file (generated) / 分散加载文件（生成版）
+*.bak     # Backup / 备份
+*.plg     # Build log / 构建日志
+*.scvd    # System Component Validation Description
+*.JLinkLog  # JLink 日志
+*.elf     # ELF 可执行文件
+
+
+# ===== 3. Keil 个人配置文件（因人而异，不提交） =====
+# 这些文件保存个人窗口布局、断点、调试器选择，不同电脑不同
+*.uvoptx        # Keil 选项配置
+*.uvguix.*      # Keil GUI 布局（带用户名后缀）
+*.uvgui.*       # Keil GUI 布局（旧版）
+*.bak*          # Keil 备份
+*.dbgconf       # 调试配置
+JLinkSettings.ini   # JLink 设置
+
+
+# ===== 4. Keil 预览缓存 =====
+__Previews/
+*Preview
+
+
+# ===== 5. 临时/可疑文件 =====
+# 根目录的 nul 文件（疑似误操作产生，Windows 保留名）
+nul
+
+
+# ===== 6. 编辑器/系统临时文件 =====
+# 各种 IDE 和系统的临时文件
+*.swp
+*.swo
+*~
+Thumbs.db      # Windows 缩略图缓存
+desktop.ini    # Windows 文件夹配置
+.DS_Store      # macOS 文件夹配置
+
+
+# ===== 7. 固件烧录临时 =====
+# 注意：.hex 是保留的（成品固件，给别人烧录用）
+# 这里只排除其他烧录相关临时文件
+*.bin.tmp
+
+
+# ===== 说明：以下文件【会】被提交 =====
+# *.hex       → 成品固件，保留
+# *.docx/xlsx → 文档，保留
+# *.uvprojx   → Keil 工程文件本身，保留（这是项目配置，不是个人配置）
